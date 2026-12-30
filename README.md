@@ -17,7 +17,7 @@ Open **Apple menu → About This Mac**. Look for **Chip** or **Processor**.
 | Mac | Build command | Verified on version 0.5.15 |
 | --- | --- | --- |
 | Apple Silicon (M-series) | `bun run mac:build:arm64` | Native arm64 app and disk image built and checked. Still needs a run on Apple Silicon hardware. |
-| Intel | `bun run mac:build:x64` | Dev and packaged apps passed the local check on macOS Ventura 13.7.8, including Chrome, the browser wall, MCP and REST. |
+| Intel | `bun run mac:build:x64` | Dev and packaged apps passed on macOS Ventura 13.7.8. Repeat tests under heavy load hit [Chrome timeouts](#check-your-mac). |
 
 **Build from source for now.** This fork has no public Mac installer yet. The local check takes place before Google sign-in. A real Flow generation on Mac is still unverified.
 
@@ -56,6 +56,8 @@ cat "$report_dir/report.json"
 ```
 
 Look for `"failed": 0`. This starts the local API, checks MCP and REST, opens and closes disposable Chrome profiles, and captures a browser wall preview. It skips Google sign-in, Flow submissions and public tunnels.
+
+**If Chrome times out**, try the check again when your Mac is less busy. On a heavily loaded Intel iMac we saw slow profile startup, a missing preview frame and a forced Chrome shutdown. The API checks still passed. If it happens again, [report the failing step](https://github.com/kyle-bartlett/gflow4ai/issues/new?template=bug_report.yml).
 
 **Running on Apple Silicon?** [Share your test result](https://github.com/kyle-bartlett/gflow4ai/issues/new?template=mac_check.yml) with your chip, macOS version and which checks passed. A short summary is enough. Keep raw reports, personal paths, keys and cookies private.
 
