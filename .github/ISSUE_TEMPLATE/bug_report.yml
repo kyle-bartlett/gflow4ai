@@ -8,17 +8,17 @@ body:
         Thank you. **Never paste secrets**: no Google passwords or cookies, proxy credentials, API keys (`fsk_…`) or tunnel tokens. Blur them in screenshots. Security problems: use Security → Report a vulnerability instead.
   - type: input
     id: version
-    attributes: { label: App version, description: "Settings → About", placeholder: "0.5.14" }
+    attributes: { label: App version, description: "Settings → About", placeholder: "0.5.15" }
     validations: { required: true }
   - type: input
-    id: windows
-    attributes: { label: Windows version, placeholder: "Windows 11 23H2 x64" }
+    id: platform
+    attributes: { label: OS version and chip, placeholder: "macOS 13.7.8 Intel, macOS 15 M2, or Windows 11 x64" }
     validations: { required: true }
   - type: dropdown
     id: area
     attributes:
       label: Area
-      options: [Install or update, Profiles and sign-in, Proxy, Studio (create image or video), Extend / edit / upscale, Queue, Library and downloads, Characters and voices, Browsers and live viewer, API / MCP on this PC, Remote access, Website or guide, Other]
+      options: [Install or update, Profiles and sign-in, Proxy, Studio (create image or video), Extend / edit / upscale, Queue, Library and downloads, Characters and voices, Browsers and live viewer, Local API / MCP, Remote access, Website or guide, Other]
     validations: { required: true }
   - type: textarea
     id: steps
@@ -37,4 +37,4 @@ body:
     attributes: { label: Language of the Flow website on that account, placeholder: "English" }
   - type: textarea
     id: extra
-    attributes: { label: Anything else, description: "Screenshots with private details blurred, or report.json from FlowStudio.exe --self-test=C:\\report." }
+    attributes: { label: Anything else, description: "For a local check, share only the failing step and a short summary. Keep raw reports and personal paths private." }

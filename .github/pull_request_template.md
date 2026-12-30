@@ -7,7 +7,7 @@
 - [ ] `bun run test` (root) and `cd desktop && bun run typecheck && bun run test` pass
 - [ ] A test covers any rule this changes (credits, queue, proxy, API permissions)
 - [ ] Interface text added in both English and Vietnamese
-- [ ] Tried on Windows with a real Flow account — or says clearly that it was not
+- [ ] Listed which platforms I tested (Apple Silicon, Intel Mac, Windows) and whether I used a real Flow account
 
 ## Checklist
 

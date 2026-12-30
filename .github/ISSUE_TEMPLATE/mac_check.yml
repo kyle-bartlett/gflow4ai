@@ -1,0 +1,37 @@
+name: Mac test result
+description: Share a successful or failed local check on Apple Silicon or Intel.
+title: "[Mac check] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run the [local check](https://github.com/kyle-bartlett/gflow4ai#check-your-mac) first. Please share only the results, keeping reports, screenshots, paths, account details and keys private.
+  - type: input
+    id: mac
+    attributes:
+      label: Chip and macOS version
+      placeholder: "M2 Pro, macOS 15.6"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Flow Studio version or commit
+      description: See the version field in report.json.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Local check
+      options:
+        - All checks passed
+        - One or more checks failed
+        - Could not start or complete the check
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: If something failed, include the step name and a short description.

@@ -4,7 +4,7 @@ Thank you for helping. Issues and pull requests are welcome in English or Vietna
 
 ## Before you start
 
-- **Bugs:** open an issue with the app version (Settings → About), Windows version, what you did, what you expected and what happened. Attach `report.json` from `FlowStudio.exe --self-test=C:\report` when the problem is about Chrome, proxies or the installer.
+- For bugs, include the app version, operating system, chip, steps to reproduce, expected result and actual result. For Chrome or API problems on macOS, include the failing step from the [local check](README.md#check-your-mac). Leave out raw reports and personal paths.
 - **Never post secrets.** No Google passwords or cookies, proxy credentials, API keys (`fsk_…`), tunnel tokens or unblurred screenshots of them. Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 - **Bigger changes:** open an issue first so we can agree on the approach before you spend time on it.
 
@@ -16,7 +16,7 @@ GFlow4AI drives the user's own signed-in Google Flow session in the Chrome they 
 
 | Folder | What lives there |
 | --- | --- |
-| `desktop/` | The Windows Electron app, its own package and tests. Read `desktop/README.md` first. |
+| `desktop/` | The Electron app for macOS and Windows, with its own package and tests. See the [Mac setup guide](README.md#run-on-your-mac) or [desktop notes in Vietnamese](desktop/README.md). |
 | `src/studio/` | Every app screen (React), used by both the desktop renderer and the `/studio` web sample. No Electron or Node imports here; screens talk to the `StudioApi` interface in `src/studio/api.ts`. |
 | `src/studio/domain/` | Pure rules shared by UI, sample and desktop (proxy parsing, credit rules, Flow model registry, remote-access checks). Every rule has a test next to it. |
 | `src/studio/guide/` | The user guide, English and Vietnamese, shown in the app and on the website. |
@@ -38,6 +38,8 @@ bun run test
 ```
 
 ## Pull requests
+
+Target the `macos` branch of [this fork](https://github.com/kyle-bartlett/gflow4ai) for Mac changes. For changes to the original project, see [upstream guidelines](https://github.com/andrew-babo/gflow4ai/blob/main/CONTRIBUTING.md).
 
 - Keep a pull request to one change. Add or update a test for any rule you change (credit maths, queue behaviour, proxy handling, API permissions).
 - Interface text exists in English and Vietnamese — add both.
